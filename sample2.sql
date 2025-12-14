@@ -1,0 +1,35 @@
+CREATE DATABASE IF NOT EXISTS mydb;
+-- DROP DATABASE mydb;
+
+-- CREATE SCHEMA mydb;
+-- DROP SCHEMA mydb;
+
+USE mydb;
+CREATE TABLE IF NOT EXISTS STUDENT1(ID_NO INT(5), SNAME VARCHAR(20), MARKS INT(3));
+
+ -- DESCRIBE STUDENT;
+ 
+INSERT INTO STUDENT1 VALUES(101, 'ARUN', 89);
+INSERT INTO STUDENT1(SNAME, ID_NO, MARKS) VALUES('Vrudhvi', 102, 80);
+-- INSERT INTO STUDENT1 VALUES(103, 'KIRAN', NULL);
+-- INSERT INTO STUDENT1 VALUES(104, 'Ramesh', 98);
+
+INSERT INTO STUDENT1 VALUES(105, 'Suresh', 90);
+
+INSERT INTO STUDENT1 VALUES(106, 'Suri', 90);
+
+select * from STUDENT1;
+-- select ID_NO ID, SNAME, MARKS+10 from STUDENT1;
+select * from STUDENT1 where MARKS is not NULL;
+select * from STUDENT1 where SNAME = 'ARUN';
+select * from STUDENT1 where MARKS is NULL;
+select distinct MARKS from STUDENT1;
+select distinct * from  STUDENT1;
+select * from STUDENT1 where MARKS > 89 AND ID_NO > 104;
+select * from STUDENT1 where NOT MARKS = 90;
+select * from STUDENT1 WHERE MARKS BETWEEN 85 AND 90; 
+select * from STUDENT1 WHERE MARKS NOT BETWEEN 85 AND 90;
+select * from STUDENT1 where MARKS in (80, 86, 90);
+select * from STUDENT1 where MARKS not in (80, 86, 90);
+-- select * from STUDENT1 where marks > 90;
+ 
