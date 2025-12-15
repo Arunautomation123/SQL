@@ -54,3 +54,22 @@ DELETE FROM library where sno=102; -- possible
 -- ON delete cascade
 create table library(sno int(3), foreign key(sno) references school(sno) ON delete cascade, book_name varchar(10)); 
 
+-- CHECK
+CREATE TABLE students(NAME varchar(10), SID INT(3), MARKS INT(3) check (marks between 50 and 100));
+insert into students values('amih', 101, 60);
+insert into students values('amith',101,  45);
+insert into students values('amitha',101,  105);
+
+CREATE TABLE location(city varchar(10) check (city in ('BLR', 'CHN')));
+describe location;
+
+-- DEFAULT
+CREATE TABLE orders(ID int(5), orderno int(5), orderDate datetime default now());
+
+drop table orders;
+insert into orders(ID, orderno) values(1011, 1202);
+select * from orders;
+
+CREATE TABLE orders(ID int(5) default 0, orderno int(5), orderDate datetime default now());
+insert into orders(orderno) values(1023);
+

@@ -2,6 +2,8 @@ select upper(customerName) from customers;
 select lower(customerName) from customers;
 select length(customerName) from customers;
 
+select * from customers;
+
 select * from customers where LENGTH(customerName) = 17;
 
 select TRIM('   WELCOME   ');
